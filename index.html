@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ==========================================
+       WHATSAPP LINK PREVIEW (EDIT HERE IF NEEDED)
+       ========================================== -->
+  <title>Happy New Year Madam ✨</title>
+  <meta property="og:title" content="Happy New Year Madam ✨" />
+  <meta property="og:description" content="A small New Year note just for you... open when you're free 💌" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="bg.jpg" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dark tint overlay so white text reads clearly over bg.jpg -->
+  <div class="bg-overlay"></div>
+
+  <!-- Subtle fireworks layer -->
+  <canvas id="fireworks"></canvas>
+
+  <!-- Hidden Audio Player (plays only when she taps the sub-head) -->
+  <audio id="bgMusic" src="music.mp3" loop preload="metadata"></audio>
+
+  <main class="container">
+    <!-- SCREEN 1: OPENING CARD -->
+    <section class="card intro-card" id="introCard">
+      <span class="pill" id="topTag"></span>
+      <h1 id="introHeading"></h1>
+      <p class="subtitle">I made a small note for you to start the year right. Tap below when you have a minute ✨</p>
+
+      <!-- Tap-to-play music sub-heading -->
+      <button class="music-toggle" id="musicBtn" type="button">
+        <span id="musicIcon">🎵</span>
+        <span id="musicLabel">Tap here if you wanna listen</span>
+      </button>
+
+      <button class="btn primary-btn" id="openBtn">Open Your Note 💌</button>
+    </section>
+
+    <!-- SCREEN 2: MAIN MESSAGE OVER bg.jpg -->
+    <section class="card message-card" id="messageCard">
+      <h1 class="main-heading" id="mainHeading"></h1>
+
+      <!-- Same music toggle kept here so she can play/pause while reading -->
+      <button class="music-toggle small-toggle" id="musicBtnCard" type="button">
+        <span id="musicIconCard">🎵</span>
+        <span id="musicLabelCard">Tap here if you wanna listen</span>
+      </button>
+
+      <blockquote class="quote-box" id="quoteText"></blockquote>
+      <p class="closing-line" id="closingLine"></p>
+
+      <a class="btn call-btn" id="callBtn" href="#">
+        <span>📞</span> Call Me
+      </a>
+
+      <div class="signature" id="signature"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
