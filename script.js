@@ -1,99 +1,202 @@
-// =========================================================================
-// EDIT YOUR TEXT & PHONE NUMBER HERE (ONLY CHANGE TEXT INSIDE THE QUOTES)
-// =========================================================================
-const CONFIG = {
-  topTag: "For You Only",                          // <<< EDIT HERE: Small top label
-  introHeading: "Happy New Year Madam",            // <<< EDIT HERE: Opening screen title
-  mainHeading: "Happy New Year Madam",             // <<< EDIT HERE: Main heading over bg.jpg
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
 
-  // <<< EDIT HERE: Your New Year quote (\n adds a new line)
-  quote: `"A new year is the best reason to start something new.\n\nThis year, I don’t just want to wish you happiness from afar—I really want to know you better, talk more, laugh more, and make some genuine memories together."`,
-
-  closingLine: "If this made you smile even a little, let's start the year with a quick call ✨", // <<< EDIT HERE
-  phoneNumber: "+917001224848",                    // <<< EDIT HERE: Replace XXXXXXXXXX with your 10-digit number
-  signature: "— Waiting for your call 💫"          // <<< EDIT HERE
-};
-
-// Load text into the page
-document.getElementById("topTag").textContent = CONFIG.topTag;
-document.getElementById("introHeading").textContent = CONFIG.introHeading;
-document.getElementById("mainHeading").textContent = CONFIG.mainHeading;
-document.getElementById("quoteText").textContent = CONFIG.quote;
-document.getElementById("closingLine").textContent = CONFIG.closingLine;
-document.getElementById("callBtn").href = "tel:" + CONFIG.phoneNumber;
-document.getElementById("signature").textContent = CONFIG.signature;
-
-// Open Note Animation
-const openBtn = document.getElementById("openBtn");
-const introCard = document.getElementById("introCard");
-const messageCard = document.getElementById("messageCard");
-
-openBtn.addEventListener("click", () => {
-  introCard.style.opacity = "0";
-  introCard.style.transform = "scale(0.94)";
-  setTimeout(() => {
-    introCard.style.display = "none";
-    messageCard.style.display = "block";
-    burstFirework(window.innerWidth / 2, window.innerHeight * 0.28);
-  }, 450);
-});
-
-// Subtle Fireworks Effect over bg.jpg
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
-let particles = [];
-
-function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-window.addEventListener("resize", resize);
-resize();
 
-const colors = ["#ffd97d", "#ff5f8a", "#ffffff", "#ffb347", "#ff85a2"];
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
 
-function burstFirework(x, y) {
-  const count = 38;
-  for (let i = 0; i < count; i++) {
-    const angle = (Math.PI * 2 * i) / count;
-    const speed = Math.random() * 3.2 + 1.4;
-    particles.push({
-      x,
-      y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      alpha: 1,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      size: Math.random() * 2.4 + 1
-    });
+  /* Make sure your image is named bg.jpg inside the same folder */
+  background: url('bg.jpg') no-repeat center center / cover fixed;
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 6, 24, 0.58) 0%,
+    rgba(10, 6, 24, 0.72) 100%
+  );
+  z-index: 0;
+}
+
+canvas#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 224, 150, 0.32);
+  border-radius: 26px;
+  padding: 36px 26px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffe08a;
+  background: rgba(255, 224, 138, 0.14);
+  border: 1px solid rgba(255, 224, 138, 0.38);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.intro-card h1,
+.main-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  line-height: 1.2;
+  color: #ffe8b3;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 18px;
+}
+
+/* Tap-to-play Music Sub-heading */
+.music-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 224, 138, 0.14);
+  border: 1px dashed rgba(255, 224, 138, 0.55);
+  color: #ffe8b3;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-bottom: 22px;
+  transition: background 0.25s ease, transform 0.2s ease, border-style 0.2s ease;
+}
+
+.music-toggle:hover {
+  background: rgba(255, 224, 138, 0.25);
+  transform: translateY(-1px);
+}
+
+.music-toggle.playing {
+  background: rgba(255, 95, 138, 0.28);
+  border: 1px solid rgba(255, 150, 180, 0.75);
+  color: #fff;
+}
+
+.small-toggle {
+  margin-top: 2px;
+  margin-bottom: 6px;
+}
+
+.message-card {
+  display: none;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-setInterval(() => {
-  const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-  const y = Math.random() * canvas.height * 0.45 + canvas.height * 0.08;
-  burstFirework(x, y);
-}, 2000);
-
-function animate() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  particles.forEach((p, idx) => {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.03;
-    p.alpha -= 0.016;
-    if (p.alpha <= 0) {
-      particles.splice(idx, 1);
-      return;
-    }
-    ctx.globalAlpha = p.alpha;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(animate);
+.quote-box {
+  font-size: 1rem;
+  line-height: 1.8;
+  font-weight: 300;
+  color: #fff;
+  font-style: italic;
+  white-space: pre-line;
+  padding: 16px 14px;
+  margin: 16px 0 18px;
+  border-left: 3px solid #ffd97d;
+  border-right: 3px solid #ffd97d;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 12px;
 }
-animate();
+
+.closing-line {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 22px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.primary-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ff5f8a, #ffb347);
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(255, 95, 138, 0.45);
+}
+
+.call-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ff4d79, #ff8f70);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(255, 77, 121, 0.5);
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.signature {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: #ffe08a;
+  letter-spacing: 0.5px;
+}
